@@ -205,7 +205,7 @@
       max-width: 1320px;
       width: 100%;
       margin: 0 auto;
-      padding: 64px 48px 56px;
+      padding: 20px 48px 24px;
       display: grid;
       grid-template-columns: 6.2fr 5.2fr 32px;
       align-items: center;
@@ -273,18 +273,18 @@
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      min-height: 440px;
-      margin-bottom: -56px;
+      max-height: 460px;
+      margin-bottom: -24px;
       pointer-events: none;
       user-select: none;
     }
     .master-portrait-stage img {
-      width: 100%;
-      max-width: 460px;
-      height: auto;
+      max-height: 460px;
+      width: auto;
+      max-width: 100%;
       display: block;
-      object-fit: cover;
-      object-position: center top;
+      object-fit: contain;
+      object-position: center bottom;
       filter: grayscale(100%) contrast(1.06) brightness(0.94);
       mix-blend-mode: lighten;
       -webkit-mask-image:
