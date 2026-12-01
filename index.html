@@ -1291,10 +1291,13 @@
       sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
       const m = getMetrics(); m.charts += 1; saveMetrics(m);
+      sendRemoteEvent('chart_generated', {
+        dayMaster: `${res.dayMaster.en} ${res.dayMaster.element}`
+      });
     });
 
-    // Optional remote endpoint (e.g. Formspree / Cloudflare Worker / Google Apps Script)
-    const REMOTE_ENDPOINT = '';
+    // Cloudflare Worker Telemetry & Waitlist Collector
+    const REMOTE_ENDPOINT = 'https://kora-telemetry.kora-studio.workers.dev/event';
     function sendRemoteEvent(eventType, payload) {
       if (!REMOTE_ENDPOINT) return;
       try {
