@@ -198,25 +198,31 @@
       border-bottom-color: var(--line-dark-strong);
     }
 
-    /* Lobby Centerpiece — Asymmetric Architectural Poise */
+    /* Lobby Centerpiece — Asymmetric Architectural Poise + Seamless Portrait */
     .lobby-body {
       position: relative;
       z-index: 4;
       max-width: 1320px;
       width: 100%;
       margin: 0 auto;
-      padding: 68px 48px 56px;
+      padding: 64px 48px 56px;
       display: grid;
-      grid-template-columns: 7fr 4fr 32px;
-      align-items: end;
-      gap: 32px;
+      grid-template-columns: 6.2fr 5.2fr 32px;
+      align-items: center;
+      gap: 24px;
     }
     @media (max-width: 900px) {
       .lobby-body {
         grid-template-columns: 1fr;
-        padding: 48px 20px 36px;
+        padding: 40px 20px 28px;
+        gap: 28px;
       }
       .lobby-colophon { display: none; }
+    }
+
+    .lobby-copy {
+      position: relative;
+      z-index: 5;
     }
 
     .lobby-kicker {
@@ -229,12 +235,13 @@
     }
     .lobby-title {
       font-family: var(--font-serif);
-      font-size: clamp(44px, 5.8vw, 78px);
+      font-size: clamp(44px, 5.6vw, 76px);
       font-weight: 300;
       line-height: 1.03;
       letter-spacing: -0.01em;
       color: var(--chalk);
-      max-width: 13ch;
+      max-width: 12ch;
+      margin-bottom: 28px;
     }
     .lobby-title em {
       font-style: italic;
@@ -243,14 +250,14 @@
 
     .lobby-aside {
       border-left: 1px solid var(--line-dark);
-      padding-left: 28px;
-      padding-bottom: 6px;
+      padding-left: 24px;
+      padding-bottom: 4px;
     }
     .lobby-aside p {
       font-size: 14px;
       color: var(--mist);
-      max-width: 38ch;
-      margin-bottom: 18px;
+      max-width: 42ch;
+      margin-bottom: 16px;
     }
     .lobby-meta {
       font-family: var(--font-mono);
@@ -260,13 +267,54 @@
       color: var(--ash);
     }
 
+    /* Seamless Cutout-Style Monochrome Master Portrait */
+    .master-portrait-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      min-height: 440px;
+      margin-bottom: -56px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .master-portrait-stage img {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(100%) contrast(1.06) brightness(0.94);
+      mix-blend-mode: lighten;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, black 18%, black 85%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 82%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, black 18%, black 85%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, black 12%, black 82%, transparent 100%);
+      mask-composite: intersect;
+    }
+    @media (max-width: 900px) {
+      .master-portrait-stage {
+        min-height: 280px;
+        margin-bottom: -28px;
+      }
+      .master-portrait-stage img {
+        max-width: 340px;
+      }
+    }
+
     .lobby-colophon {
       writing-mode: vertical-rl;
       font-family: var(--font-cn);
       font-size: 11px;
       letter-spacing: 0.44em;
-      color: rgba(250, 250, 250, 0.26);
+      color: rgba(250, 250, 250, 0.28);
       justify-self: end;
+      align-self: end;
+      padding-bottom: 12px;
       user-select: none;
     }
 
@@ -879,19 +927,25 @@
     </header>
 
     <div class="lobby-body">
-      <div>
+      <div class="lobby-copy">
         <div class="lobby-kicker">EASTERN LIFE ARCHITECTURE · TRUE SOLAR TIME</div>
         <h1 class="lobby-title">
           The Art of<br />
           <em>Quiet</em> Clarity.
         </h1>
+        <div class="lobby-aside">
+          <p>
+            A 2,000-year-old classical BaZi blueprint calibrated to your exact birth longitude and solar time. Modern psychological stillness — zero fatalism, zero recycled horoscopes, zero recurring subscriptions.
+          </p>
+          <div class="lobby-meta mono">60-JIAZI EXACT · ONE-TIME PRIVATE EDITION</div>
+        </div>
       </div>
-      <div class="lobby-aside">
-        <p>
-          A 2,000-year-old classical BaZi blueprint calibrated to your exact birth longitude and solar time. Modern psychological stillness — zero fatalism, zero recycled horoscopes, zero recurring subscriptions.
-        </p>
-        <div class="lobby-meta mono">60-JIAZI EXACT · ONE-TIME PRIVATE EDITION</div>
+
+      <!-- Monochrome Authority Portrait (Swap assets/master-portrait.jpg with your own photo anytime) -->
+      <div class="master-portrait-stage">
+        <img src="assets/master-portrait.jpg" alt="Master scholar writing classical BaZi calculations at a dark stone desk" />
       </div>
+
       <div class="lobby-colophon" aria-hidden="true">
         丁未年 · 素墨禪境 · 真太陽時校準
       </div>
